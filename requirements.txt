@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic
+pyjwt
+scikit-learn
+pandas
+numpy
+joblib
+requests
+python-dotenv
+langchain-core
+langchain-google-genai

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JalDrishti — Water-Borne Disease Early Warning System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+</head>
+<body>
+
+<!-- ======================= LANDING ======================= -->
+<div id="landing">
+  <div class="ambient-bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <header class="l-nav">
+    <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13z"/></svg></span>JalDrishti</div>
+    <nav class="l-links">
+      <a href="#problem" data-i18n="l.nav1">The problem</a>
+      <a href="#how" data-i18n="l.nav2">How it works</a>
+      <a href="#roles" data-i18n="l.nav3">Who uses it</a>
+    </nav>
+    <div class="l-actions">
+      <button class="lang-btn" data-lang-toggle>हिन्दी</button>
+      <button class="btn" id="goLogin" data-i18n="login">Login</button>
+      <button class="btn primary" id="goRegister" data-i18n="l.register">Register</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+        <span class="hero-eyebrow"><i></i> <span data-i18n="n.eyebrow">COMMUNITY HEALTH · EARLY ACTION</span></span>
+      <h1><span data-i18n="n.h1a">See risk sooner.</span><br><em data-i18n="n.h1b">Protect communities.</em></h1>
+      <p data-i18n="n.sub">One clear picture of village health. JalDrishti brings reports, water quality and seasonal signals together so local teams can spot concerns and respond sooner.</p>
+      <div class="hero-cta">
+        <button class="btn primary big" id="heroLogin"><span data-i18n="n.cta1">Open the dashboard</span> <span aria-hidden="true">&#8599;</span></button>
+        <button class="btn big" id="heroRegister" data-i18n="n.cta2">Report a concern</button>
+      </div>
+      <div class="chips">
+        <div class="chip-stat"><b>Cholera · Typhoid · Diarrhoea</b><span data-i18n="l.c1">Diseases tracked</span></div>
+        <div class="chip-stat"><b>LOW · MEDIUM · HIGH</b><span data-i18n="l.c2">Village risk levels</span></div>
+        <div class="chip-stat"><b>English + हिन्दी</b><span data-i18n="l.c3">Dashboard &amp; chatbot</span></div>
+      </div>
+    </div>
+    <div class="hero-stage" aria-label="Illustrated village risk dashboard preview">
+      <div class="stage-glow"></div><div class="stage-orbit orbit-one"></div><div class="stage-orbit orbit-two"></div>
+      <div class="stage-drop"><span></span></div>
+      <div class="stage-card stage-card-main">
+        <div class="stage-topline"><span class="stage-kicker"><i></i> <span data-i18n="n.snap">VILLAGE HEALTH SNAPSHOT</span></span><span class="stage-menu">•••</span></div>
+        <div class="stage-title" data-i18n="n.title">Signal, made visible.</div>
+        <div class="stage-map" aria-hidden="true"><div class="map-contour contour-a"></div><div class="map-contour contour-b"></div><div class="map-contour contour-c"></div><span class="map-point point-a"><i></i></span><span class="map-point point-b"><i></i></span><span class="map-point point-c"><i></i></span><span class="map-label label-a">Rampur</span><span class="map-label label-b">Nongpoh</span></div>
+        <div class="stage-data"><div><span data-i18n="n.hr">HEALTH REPORTS</span><strong data-i18n="n.hrv">Verified locally</strong></div><div><span data-i18n="n.wq">WATER QUALITY</span><strong data-i18n="n.wqv">Readings connected</strong></div></div>
+      </div>
+      <div class="stage-float stage-risk"><span class="risk-pulse"></span><div><small data-i18n="n.vr">VILLAGE RISK</small><strong data-i18n="n.vrv">Early signals</strong></div><span class="risk-arrow">↗</span></div>
+      <div class="stage-float stage-sync"><span class="sync-icon">⌁</span><div><small data-i18n="n.ft">FIELD TEAM</small><strong data-i18n="n.ftv">Ready to respond</strong></div></div>
+      <div class="stage-caption" data-i18n="n.cap">A shared view for faster local action</div>
+    </div>
+  </section>
+
+  <section class="section" id="problem">
+    <div class="split">
+      <div class="problem-copy">
+        <span class="section-eyebrow" data-i18n="n.pe">FROM THE FIELD, TO THE PEOPLE WHO CAN HELP</span>
+        <h2 data-i18n="n.ph">Better signals start with stronger connections.</h2>
+        <p class="lead" data-i18n="l.pp">Health data is recorded by hand and reaches district offices only weekly. Water testing is done separately, with no link to disease reports. By the time a pattern is seen, many people are already ill.</p>
+        <p class="lead" style="margin-top:14px" data-i18n="n.pp">When reports and water quality sit side by side, a changing pattern is easier to see and act on.</p>
+      </div>
+      <div class="community-visual">
+        <img src="images/community-visit.png" alt="A community health worker speaking with residents outside their home" />
+        <div class="photo-note glass"><span class="photo-note-icon">✳</span><div><strong data-i18n="n.cf">Community first</strong><small data-i18n="n.cfs">Local knowledge guides local action</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="section-intro"><span class="section-eyebrow" data-i18n="n.he">A SIMPLE, CONNECTED WORKFLOW</span><h2 data-i18n="n.hh">From first signal to local action.</h2><p data-i18n="n.hp">Each step gives community teams a clearer way to notice, understand and respond.</p></div>
+    <div class="grid-4">
+      <div class="glass step tilt"><div class="num">01</div><h4 data-i18n="n.s1t">Listen</h4><p data-i18n="n.s1">Villagers and ASHA workers share health reports. Community reports are checked before they count.</p></div>
+      <div class="glass step tilt"><div class="num">02</div><h4 data-i18n="n.s2t">Measure</h4><p data-i18n="n.s2">Water readings add important context about the sources people rely on every day.</p></div>
+      <div class="glass step tilt"><div class="num">03</div><h4 data-i18n="n.s3t">Understand</h4><p data-i18n="n.s3">Cases, readings and seasonal patterns come together in a village-level risk view.</p></div>
+      <div class="glass step tilt"><div class="num">04</div><h4 data-i18n="n.s4t">Respond</h4><p data-i18n="n.s4">District teams can prioritize follow-up and coordinate practical work with ASHA workers.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="roles">
+    <div class="section-intro"><span class="section-eyebrow" data-i18n="n.re">ONE SHARED VIEW, CLEAR ROLES</span><h2 data-i18n="n.rh">Built around the people doing the work.</h2><p data-i18n="n.rp">Useful information reaches the right people, with the right tools for their role.</p></div>
+    <div class="grid-5">
+      <div class="glass role-card tilt"><span class="ic">🧑‍🌾</span><h4 data-i18n="r.villager">Villager</h4><p data-i18n="l.r1">Reports sick people and tracks the status of reports.</p></div>
+      <div class="glass role-card tilt"><span class="ic">🩺</span><h4 data-i18n="r.asha">ASHA Worker</h4><p data-i18n="l.r2">Verifies reports, adds readings and completes allotted work.</p></div>
+      <div class="glass role-card tilt"><span class="ic">🏥</span><h4 data-i18n="r.official">District Official</h4><p data-i18n="l.r3">Watches risk and allots work to ASHA workers.</p></div>
+      <div class="glass role-card tilt"><span class="ic">🏛️</span><h4 data-i18n="r.governance">Governance</h4><p data-i18n="l.r4">Local bodies follow hotspots and alerts (view only).</p></div>
+      <div class="glass role-card tilt"><span class="ic">🛡️</span><h4 data-i18n="r.admin">Admin</h4><p data-i18n="l.r5">Creates official accounts and manages villages.</p></div>
+    </div>
+  </section>
+  <footer class="footer" data-i18n="l.foot">JalDrishti · Smart Health Surveillance &amp; Early Warning System · Prototype</footer>
+</div>
+
+<!-- ======================= LOGIN / REGISTER ======================= -->
+<div id="authView" class="auth-view" hidden>
+  <div class="auth-art">
+    <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13z"/></svg></span>JalDrishti</div>
+    <div class="auth-art-copy"><span class="auth-eyebrow">COMMUNITY HEALTH, CONNECTED</span><h2 data-i18n="a.art">Clean water. Early action. Safer villages.</h2><p data-i18n="a.artp">Log in with the email and password given to you. Villagers can register here.</p></div>
+    <div class="auth-visual" aria-hidden="true">
+      <div class="auth-ripple ripple-a"></div><div class="auth-ripple ripple-b"></div><div class="auth-water-orb"></div>
+      <div class="auth-mini-card"><span class="auth-mini-dot"></span><div><small>COMMUNITY SIGNAL</small><strong>Care starts close to home</strong></div><span class="auth-mini-mark">&#10003;</span></div>
+      <div class="auth-visual-caption">Reports <i></i> Water quality <i></i> Response</div>
+    </div>
+  </div>
+  <div class="auth-panel">
+    <div class="glass auth-card">
+      <div class="auth-intro"><span class="auth-intro-kicker">COMMUNITY HEALTH, CONNECTED</span><h1 id="authHeading">Welcome back</h1><p id="authSubhead">Sign in to continue to your workspace.</p></div>
+      <button class="back-link" id="authBack" data-i18n="back">← Back to home</button>
+      <div class="auth-tabs">
+        <button id="tabLogin" class="active" data-i18n="login">Login</button>
+        <button id="tabRegister" data-i18n="a.regvil">Register (villager)</button>
+      </div>
+
+      <form id="loginForm" class="form-card" style="padding:0;max-width:none">
+        <div class="form-row"><label for="lEmail" data-i18n="email">Email</label><input id="lEmail" type="email" autocomplete="username" required placeholder="you@example.com" /></div>
+        <div class="form-row"><label for="lPass" data-i18n="password">Password</label><input id="lPass" type="password" autocomplete="current-password" required /></div>
+        <button type="submit" class="btn-primary" data-i18n="login">Login</button>
+        <p class="form-status" id="loginStatus"></p>
+        <p class="hint" data-i18n="a.hint">ASHA workers, officials and governance members: your account is created by the admin.</p>
+      </form>
+
+      <form id="registerForm" class="form-card" style="padding:0;max-width:none" hidden>
+        <div class="form-row"><label for="gName" data-i18n="name">Full name</label><input id="gName" type="text" maxlength="80" required /></div>
+        <div class="form-row"><label for="gEmail" data-i18n="email">Email</label><input id="gEmail" type="email" required /></div>
+        <div class="form-row"><label for="gPass" data-i18n="a.pass6">Password (min 6 characters)</label><input id="gPass" type="password" minlength="6" autocomplete="new-password" required /></div>
+        <div class="form-row"><label for="gPhone" data-i18n="phone">Phone number</label><input id="gPhone" type="tel" inputmode="numeric" autocomplete="tel" /></div>
+        <div class="form-row"><label for="gVillage" data-i18n="a.yourvillage">Your village</label><select id="gVillage" required></select></div>
+        <button type="submit" class="btn-primary" data-i18n="a.create">Create account</button>
+        <p class="form-status" id="registerStatus"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= APP ======================= -->
+<div id="appShell" class="app-shell" hidden>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13z"/></svg></span>JalDrishti</div>
+    <p class="brand-sub" data-i18n="brandsub">Water-Borne Disease Early Warning</p>
+    <div class="user-box"><strong id="userName">—</strong><span id="userEmail"></span><br><span class="role-tag" id="userRole"></span></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <button class="btn-ghost" data-lang-toggle>हिन्दी</button>
+      <button class="btn-ghost" id="pwBtn" data-i18n="nav.password">Change Password</button>
+      <button class="btn-ghost" id="logoutBtn" data-i18n="logout">Logout</button>
+      <div class="api-status"><span class="dot" id="apiDot"></span><span id="apiStatusText">Checking backend...</span></div>
+    </div>
+  </aside>
+
+  <main class="content">
+
+    <!-- DASHBOARD -->
+    <section class="tab active" id="tab-dashboard">
+      <header class="section-head"><h1 data-i18n="d.title">Village Risk Dashboard</h1><p data-i18n="d.sub">Live outbreak risk, cases and field work for every village</p></header>
+
+      <div class="stat-grid">
+        <div class="card stat"><span class="card-label" data-i18n="d.villages">Villages</span><div class="stat-num" id="sumVillages">—</div></div>
+        <div class="card stat"><span class="card-label" data-i18n="d.cases">Verified cases (3 days)</span><div class="stat-num" id="sumCases">—</div></div>
+        <div class="card stat danger"><span class="card-label" data-i18n="d.high">High-risk villages</span><div class="stat-num" id="sumHigh">—</div></div>
+        <div class="card stat"><span class="card-label" data-i18n="d.pending">Awaiting verification</span><div class="stat-num" id="sumPending">—</div></div>
+        <div class="card stat"><span class="card-label" data-i18n="d.open">Work in progress</span><div class="stat-num" id="sumOpen">—</div></div>
+        <div class="card stat good"><span class="card-label" data-i18n="d.done">Work completed</span><div class="stat-num" id="sumDone">—</div></div>
+      </div>
+
+      <div class="card map-card section-gap">
+        <div class="card-head"><h3 data-i18n="d.map">Village risk map</h3>
+          <div class="legend" style="margin-top:0"><span><i style="background:#F87171"></i><span>HIGH</span></span><span><i style="background:#FBBF24"></i><span>MEDIUM</span></span><span><i style="background:#34D399"></i><span>LOW</span></span></div></div>
+        <div id="riskMap"></div>
+        <p class="hint" style="margin-top:10px"><span data-i18n="d.mapHint">Swipe or drag to move the map, use + and − to zoom, tap a dot for details.</span> <b id="riskMapNote"></b></p>
+      </div>
+
+      <div class="chart-grid section-gap">
+        <div class="card">
+          <div class="card-head"><h3 data-i18n="d.barTitle">Which villages are in most danger</h3><span class="muted" data-i18n="d.barSub">Verified cases, last 3 days</span></div>
+          <div class="chart-box"><canvas id="barChart"></canvas></div>
+          <div class="legend"><span><i style="background:#F87171"></i><span>HIGH</span></span><span><i style="background:#FBBF24"></i><span>MEDIUM</span></span><span><i style="background:#34D399"></i><span>LOW</span></span></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 data-i18n="d.trendTitle">District cases, last 7 days</h3></div>
+          <div class="chart-box"><canvas id="trendChart"></canvas></div>
+          <p class="hint" style="margin-top:10px"><span data-i18n="d.season">Seasonal rainfall used by the model this month:</span> <b id="seasonMm">—</b> mm</p>
+        </div>
+      </div>
+
+      <div class="card table-card section-gap">
+        <div class="card-head"><h3 data-i18n="d.doneTitle">Recently completed work</h3><span class="muted" data-i18n="d.doneSub">Finished by ASHA workers</span></div>
+        <div class="table-wrap">
+          <table id="doneTable"><thead><tr><th>Completed</th><th>Village</th><th>Work</th><th>Done by</th><th>Note</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+
+      <header class="section-head sub-head"><h2 data-i18n="d.detail">Village details</h2></header>
+      <div class="village-picker">
+        <label for="villageSelect" data-i18n="village">Village</label>
+        <select id="villageSelect"></select>
+        <button id="refreshBtn" class="btn-ghost" data-i18n="refresh">Refresh</button>
+      </div>
+      <div class="risk-grid">
+        <div class="card"><span class="card-label" data-i18n="d.risk">Outbreak Risk</span><div class="risk-level" id="riskLevel">—</div><div class="risk-score" id="riskScore"></div></div>
+        <div class="card"><span class="card-label" data-i18n="d.cases">Verified cases (3 days)</span><div class="big-number" id="caseCount">—</div></div>
+        <div class="card"><span class="card-label" data-i18n="d.turb">Latest water turbidity</span><div class="big-number" id="turbidityVal">—</div></div>
+      </div>
+      <div class="card message-card" id="riskMessage">Select a village to see its current risk assessment.</div>
+      <div class="two-col">
+        <div class="card table-card" style="grid-column: 1 / -1"><h3>Recent Health Reports</h3><div class="table-wrap">
+          <table id="healthTable"><thead><tr><th>Date</th><th>Reported By</th><th>Symptom</th><th>Cases</th><th>Status</th></tr></thead><tbody></tbody></table></div></div>
+      </div>
+      <div class="card table-card section-gap"><h3>Work in this village</h3><div class="table-wrap">
+        <table id="villageTasksTable"><thead><tr><th>Work</th><th>ASHA worker</th><th>Priority</th><th>Status</th><th>Completed</th></tr></thead><tbody></tbody></table></div></div>
+    </section>
+
+    <!-- VILLAGER: REPORT -->
+    <section class="tab" id="tab-villager-form">
+      <header class="section-head"><h1 data-i18n="vf.title">Report a Problem</h1><p data-i18n="vf.sub">Is someone in your village sick? Tell us. An ASHA worker will check your report.</p></header>
+      <form class="card form-card" id="villagerForm">
+        <p class="hint"><span data-i18n="vf.village">Your village:</span> <b id="vfVillage">—</b></p>
+        <div class="form-row"><label for="rSymptom">Symptom</label>
+          <select id="rSymptom" required><option value="diarrhoea">Loose motions / Diarrhoea</option><option value="vomiting">Vomiting</option><option value="fever">Fever</option><option value="jaundice">Jaundice (yellow eyes or skin)</option><option value="other">Other</option></select></div>
+        <div class="form-row"><label for="rCases">How many people are sick?</label><input id="rCases" type="number" min="1" max="200" value="1" required /></div>
+        <div class="form-row"><label for="rDesc">Anything else we should know? (optional)</label><textarea id="rDesc" rows="3" maxlength="300" placeholder="e.g. Everyone drinks from the same handpump near the school"></textarea></div>
+        <button type="submit" class="btn-primary" data-i18n="send">Send report</button>
+        <p class="form-status" id="villagerFormStatus"></p>
+      </form>
+    </section>
+
+    <!-- VILLAGER: MY REPORTS -->
+    <section class="tab" id="tab-myreports">
+      <header class="section-head"><h1 data-i18n="mr.title">My Reports</h1><p data-i18n="mr.sub">See whether an ASHA worker has verified what you reported</p></header>
+      <div class="card table-card"><div class="table-wrap tall">
+        <table id="myReportsTable"><thead><tr><th>Date</th><th>Symptom</th><th>Cases</th><th>Status</th><th>Checked by</th><th>Remarks</th></tr></thead><tbody></tbody></table></div></div>
+    </section>
+
+    <!-- ASHA: HEALTH REPORT -->
+    <section class="tab" id="tab-health-form">
+      <header class="section-head"><h1 data-i18n="hf.title">Submit Health Report</h1><p data-i18n="hf.sub">For your villages. These cases are counted immediately.</p></header>
+      <form class="card form-card" id="healthForm">
+        <div class="form-row"><label for="hVillage">Village</label><select id="hVillage" required></select></div>
+        <div class="form-row"><label for="hSymptom">Symptom</label>
+          <select id="hSymptom" required><option value="diarrhoea">Diarrhoea</option><option value="vomiting">Vomiting</option><option value="fever">Fever</option><option value="jaundice">Jaundice</option><option value="other">Other</option></select></div>
+        <div class="form-row"><label for="hCases">Number of cases</label><input id="hCases" type="number" min="1" value="1" required /></div>
+        <button type="submit" class="btn-primary" data-i18n="submit">Submit</button>
+        <p class="form-status" id="healthFormStatus"></p>
+      </form>
+    </section>
+
+    <!-- ASHA: VERIFY -->
+    <section class="tab" id="tab-verify">
+      <header class="section-head"><h1 data-i18n="vr.title">Verify Villager Reports</h1><p data-i18n="vr.sub">Visit or call, then confirm or reject. Only verified cases count towards the risk score.</p></header>
+      <div class="verify-bar"><button type="button" class="btn-ghost" id="reloadPending" data-i18n="refresh">Refresh</button></div>
+      <div id="pendingList" class="pending-list"></div>
+      <p class="form-status" id="verifyStatus"></p>
+    </section>
+
+    <!-- ASHA: WATER -->
+    <section class="tab" id="tab-water-form">
+      <header class="section-head"><h1 data-i18n="wf.title">Submit Water Quality Reading</h1><p data-i18n="wf.sub">From a manual test kit. Sensors send their readings automatically.</p></header>
+      <form class="card form-card" id="waterForm">
+        <div class="form-row"><label for="wVillage">Village</label><select id="wVillage" required></select></div>
+        <div class="form-row"><label for="wTurbidity">Turbidity (NTU)</label><input id="wTurbidity" type="number" step="0.1" min="0" placeholder="e.g. 3.5" required /></div>
+        <div class="form-row"><label for="wPh">pH</label><input id="wPh" type="number" step="0.1" min="0" max="14" placeholder="e.g. 7.2" required /></div>
+        <div class="form-row"><label for="wTds">TDS (ppm)</label><input id="wTds" type="number" step="1" min="0" placeholder="e.g. 320" required /></div>
+        <button type="submit" class="btn-primary" data-i18n="submit">Submit</button>
+        <p class="form-status" id="waterFormStatus"></p>
+      </form>
+    </section>
+
+    <!-- ASHA: MY WORK -->
+    <section class="tab" id="tab-mywork">
+      <header class="section-head"><h1 data-i18n="mw.title">My Work</h1><p data-i18n="mw.sub">Work allotted to you by district officials. Mark it done when finished.</p></header>
+      <div class="card table-card"><div class="table-wrap tall">
+        <table id="myWorkTable"><thead><tr><th>Village</th><th>Work</th><th>Instructions</th><th>Priority</th><th>Status</th><th>Assigned by</th><th>Action</th></tr></thead><tbody></tbody></table></div>
+        <p class="form-status" id="myWorkStatus"></p></div>
+    </section>
+
+    <!-- OFFICIAL: ALLOT WORK -->
+    <section class="tab" id="tab-tasks">
+      <header class="section-head"><h1 data-i18n="tk.title">Allot Work</h1><p data-i18n="tk.sub">Give an ASHA worker a job in one of her villages. She marks it done, and it shows on the dashboard.</p></header>
+      <form class="card form-card wide" id="taskForm">
+        <div class="form-row"><label for="tOfficial">Allot to (ASHA worker)</label><select id="tOfficial" required></select></div>
+        <div class="form-row"><label for="tVillage">Village</label><select id="tVillage" required></select></div>
+        <div class="form-row"><label for="tType">Work</label>
+          <select id="tType" required><option value="water_testing">Water testing</option><option value="chlorination">Chlorination of water source</option><option value="ors_distribution">ORS distribution</option><option value="awareness_campaign">Awareness campaign</option><option value="medical_camp">Medical camp</option><option value="source_repair">Repair handpump / well</option><option value="other">Other</option></select></div>
+        <div class="form-row"><label for="tPriority">Priority</label><select id="tPriority"><option value="HIGH">High</option><option value="MEDIUM" selected>Medium</option><option value="LOW">Low</option></select></div>
+        <div class="form-row"><label for="tDesc">Instructions (optional)</label><textarea id="tDesc" rows="2" maxlength="300"></textarea></div>
+        <button type="submit" class="btn-primary" data-i18n="tk.allot">Allot work</button>
+        <p class="form-status" id="taskFormStatus"></p>
+      </form>
+      <form class="card form-card wide section-gap" id="taskEditForm" hidden>
+        <h3>Edit work</h3>
+        <div class="form-row"><label for="teOfficial">Allot to (ASHA worker)</label><select id="teOfficial" required></select></div>
+        <div class="form-row"><label for="teVillage">Village</label><select id="teVillage" required></select></div>
+        <div class="form-row"><label for="teType">Work</label>
+          <select id="teType" required><option value="water_testing">Water testing</option><option value="chlorination">Chlorination of water source</option><option value="ors_distribution">ORS distribution</option><option value="awareness_campaign">Awareness campaign</option><option value="medical_camp">Medical camp</option><option value="source_repair">Repair handpump / well</option><option value="other">Other</option></select></div>
+        <div class="form-row"><label for="tePriority">Priority</label><select id="tePriority"><option value="HIGH">High</option><option value="MEDIUM">Medium</option><option value="LOW">Low</option></select></div>
+        <div class="form-row"><label for="teDesc">Instructions (optional)</label><textarea id="teDesc" rows="2" maxlength="300"></textarea></div>
+        <div class="row-actions"><button type="submit" class="btn-primary">Update work</button><button type="button" class="btn-ghost" id="teCancel">Cancel</button></div>
+        <p class="form-status" id="taskEditStatus"></p>
+      </form>
+      <div class="card table-card section-gap">
+        <div class="card-head"><h3>All work</h3>
+          <select id="taskFilter" class="inline-select" style="width:auto" aria-label="Filter"><option value="">All</option><option value="open">Not finished</option><option value="assigned">Assigned</option><option value="in_progress">In progress</option><option value="completed">Completed</option></select></div>
+        <div class="table-wrap tall"><table id="tasksTable"><thead><tr><th>Village</th><th>Work</th><th>ASHA worker</th><th>Priority</th><th>Status</th><th>Assigned</th><th>Note</th><th>Actions</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- CHANGE PASSWORD (every role) -->
+    <section class="tab" id="tab-password">
+      <header class="section-head"><h1 data-i18n="pw.title">Change Password</h1><p data-i18n="pw.sub">Use a password that only you know.</p></header>
+      <form class="card form-card" id="passwordForm">
+        <div class="form-row"><label for="pwOld" data-i18n="pw.old">Current password</label><input id="pwOld" type="password" autocomplete="current-password" required /></div>
+        <div class="form-row"><label for="pwNew" data-i18n="pw.new">New password (min 6 characters)</label><input id="pwNew" type="password" minlength="6" autocomplete="new-password" required /></div>
+        <div class="form-row"><label for="pwNew2" data-i18n="pw.confirm">Confirm new password</label><input id="pwNew2" type="password" minlength="6" autocomplete="new-password" required /></div>
+        <button type="submit" class="btn-primary" data-i18n="pw.btn">Change password</button>
+        <p class="form-status" id="passwordStatus"></p>
+      </form>
+    </section>
+
+    <!-- ALERTS -->
+    <section class="tab" id="tab-alerts">
+      <header class="section-head"><h1 data-i18n="al.title">District-Wide Alerts</h1><p data-i18n="al.sub">Created automatically whenever a village's risk becomes HIGH</p></header>
+      <div class="card table-card"><div class="table-wrap tall">
+        <table id="alertsTable"><thead><tr><th>Date</th><th>Village</th><th>Risk Level</th><th>Score</th><th>Message</th></tr></thead><tbody></tbody></table></div></div>
+    </section>
+
+    <!-- ADMIN: USERS -->
+    <section class="tab" id="tab-users">
+      <header class="section-head"><h1 data-i18n="us.title">User Accounts</h1><p data-i18n="us.sub">Create accounts for ASHA workers, district officials and governance members</p></header>
+      <form class="card form-card wide" id="userForm">
+        <div class="form-row"><label for="uRole">Role</label>
+          <select id="uRole"><option value="asha" data-i18n="r.asha">ASHA Worker</option><option value="official" data-i18n="r.official">District Official</option><option value="governance">Governance (view only)</option></select></div>
+        <div class="form-row"><label for="uName">Full name</label><input id="uName" type="text" maxlength="80" required /></div>
+        <div class="form-row"><label for="uEmail">Email (used to log in)</label><input id="uEmail" type="email" required /></div>
+        <div class="form-row"><label for="uPass">Temporary password (min 6)</label><input id="uPass" type="text" minlength="6" required /></div>
+        <div class="form-row"><label for="uPhone">Phone number</label><input id="uPhone" type="tel" inputmode="numeric" /></div>
+        <div class="form-row"><label for="uDistrict">District (optional)</label><input id="uDistrict" type="text" maxlength="80" /></div>
+        <div class="form-row" id="uVillagesRow"><label for="uVillages">Villages covered by this ASHA worker (Ctrl/Cmd + click for several)</label><select id="uVillages" multiple></select></div>
+        <button type="submit" class="btn-primary" data-i18n="us.create">Create account</button>
+        <p class="form-status" id="userFormStatus"></p>
+      </form>
+      <form class="card form-card wide section-gap" id="userEditForm" hidden>
+        <h3>Edit account</h3>
+        <p class="hint" id="eInfo"></p>
+        <div class="form-row"><label for="eName">Full name</label><input id="eName" type="text" maxlength="80" required /></div>
+        <div class="form-row"><label for="eEmail">Email (used to log in)</label><input id="eEmail" type="email" required /></div>
+        <div class="form-row"><label for="ePhone">Phone number</label><input id="ePhone" type="tel" inputmode="numeric" /></div>
+        <div class="form-row" id="eDistrictRow"><label for="eDistrict">District (optional)</label><input id="eDistrict" type="text" maxlength="80" /></div>
+        <div class="form-row" id="eVillagesRow"><label for="eVillages">Villages covered by this ASHA worker (Ctrl/Cmd + click for several)</label><select id="eVillages" multiple></select></div>
+        <div class="form-row" id="eVillageRow"><label for="eVillage">Village</label><select id="eVillage"></select></div>
+        <div class="form-row"><label for="ePass">New password (leave blank to keep the old one)</label><input id="ePass" type="text" minlength="6" /></div>
+        <div class="row-actions"><button type="submit" class="btn-primary">Update account</button><button type="button" class="btn-ghost" id="eCancel">Cancel</button></div>
+        <p class="form-status" id="userEditStatus"></p>
+      </form>
+      <div class="card table-card section-gap"><h3>Accounts</h3><div class="table-wrap tall">
+        <table id="usersTable"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Villages</th><th>Status</th><th>Actions</th></tr></thead><tbody></tbody></table></div>
+        <p class="form-status" id="usersStatus"></p></div>
+    </section>
+
+    <!-- ADMIN: VILLAGES -->
+    <section class="tab" id="tab-villages">
+      <header class="section-head"><h1 data-i18n="vl.title">Manage Villages</h1><p data-i18n="vl.sub">Add villages. Latitude and longitude place them on the hotspot map.</p></header>
+      <form class="card form-card" id="villageForm">
+        <div class="form-row"><label for="vName">Village name</label><input id="vName" type="text" placeholder="e.g. Rampur" required /></div>
+        <div class="form-row"><label for="vDistrict">District</label><input id="vDistrict" type="text" placeholder="e.g. Kamrup" required /></div>
+        <div class="form-row"><label for="vPopulation">Population</label><input id="vPopulation" type="number" min="1" value="1000" required /></div>
+        <div class="form-row"><label for="vLat">Latitude (for the map)</label><input id="vLat" type="number" step="any" min="-90" max="90" placeholder="e.g. 26.14" /></div>
+        <div class="form-row"><label for="vLng">Longitude (for the map)</label><input id="vLng" type="number" step="any" min="-180" max="180" placeholder="e.g. 91.74" /></div>
+        <p class="hint">Tip: in Google Maps, right-click the village and click the two numbers shown to copy its latitude and longitude.</p>
+        <button type="submit" class="btn-primary" data-i18n="vl.add">Add village</button>
+        <p class="form-status" id="villageFormStatus"></p>
+      </form>
+      <form class="card form-card section-gap" id="villageEditForm" hidden>
+        <h3>Edit village</h3>
+        <div class="form-row"><label for="veName">Village name</label><input id="veName" type="text" required /></div>
+        <div class="form-row"><label for="veDistrict">District</label><input id="veDistrict" type="text" required /></div>
+        <div class="form-row"><label for="vePop">Population</label><input id="vePop" type="number" min="1" required /></div>
+        <div class="form-row"><label for="veLat">Latitude (for the map)</label><input id="veLat" type="number" step="any" min="-90" max="90" /></div>
+        <div class="form-row"><label for="veLng">Longitude (for the map)</label><input id="veLng" type="number" step="any" min="-180" max="180" /></div>
+        <div class="row-actions"><button type="submit" class="btn-primary">Update village</button><button type="button" class="btn-ghost" id="veCancel">Cancel</button></div>
+        <p class="form-status" id="villageEditStatus"></p>
+      </form>
+      <div class="card table-card section-gap"><h3>Existing villages</h3><div class="table-wrap">
+        <table id="villagesTable"><thead><tr><th>ID</th><th>Name</th><th>District</th><th>Population</th><th>Latitude</th><th>Longitude</th><th>Actions</th></tr></thead><tbody></tbody></table></div></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ===== FLOATING CHATBOT ===== -->
+<button class="chat-fab" id="chatFab" type="button" aria-label="Open health assistant" aria-expanded="false">
+  <svg class="icon-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+</button>
+<span class="chat-hint" id="chatHint">Ask the Health Assistant</span>
+
+<section class="chat-panel" id="chatPanel" role="dialog" aria-label="Health assistant chat">
+  <header class="chat-head">
+    <div class="chat-avatar" aria-hidden="true">&#128167;</div>
+    <div class="chat-title"><strong>Health Assistant</strong><span>Water safety &amp; hygiene help</span></div>
+    <select id="chatLang" class="chat-lang" aria-label="Reply language">
+      <option value="Auto">Auto</option><option value="English">English</option><option value="Hindi (Devanagari script)">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</option>
+    </select>
+    <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">&times;</button>
+  </header>
+  <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+  <div class="chat-chips" id="chatChips">
+    <button type="button" class="chip" data-q="How do I make water safe to drink?">Make water safe</button>
+    <button type="button" class="chip" data-q="Bacche ko dast ho to kya karein?">Bacche ko dast ho to?</button>
+    <button type="button" class="chip" data-q="ORS kaise banate hain?">ORS kaise banayein?</button>
+  </div>
+  <div class="hindi-kb" id="hindiKb" hidden aria-label="Hindi keyboard"></div>
+  <form class="chat-form" id="chatForm" autocomplete="off">
+    <input id="chatInput" type="text" maxlength="500" placeholder="Type or speak your question..." required />
+    <button type="button" class="icon-btn" id="chatKbd" aria-pressed="false" title="Hindi keyboard">&#2309;</button>
+    <button type="button" class="icon-btn" id="chatMic" title="Speak your question">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+    </button>
+    <button type="submit" id="chatSend" aria-label="Send message">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </form>
+  <p class="chat-note">General information only. Not a substitute for a doctor.</p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="i18n.js?v=6"></script>
+<script src="script.js?v=10"></script>
+<script src="chat.js?v=5"></script>
+<script src="landing.js?v=6"></script>
+</body>
+</html>
