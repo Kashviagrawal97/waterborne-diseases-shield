@@ -15,10 +15,25 @@ import requests
 import random
 import time
 
-API_URL = "http://localhost:8000/water-reading"
-DEVICE_KEY = "dev-sensor-key"   # must match DEVICE_KEY in .env (default: dev-sensor-key)
-SENSOR_KEY = os.environ.get("SENSOR_KEY", "sensor-demo-key")   # must match SENSOR_KEY of the backend
-VILLAGE_IDS = [1, 2, 3]   # make sure these villages exist (see backend /villages)
+try:   # read DEVICE_KEY from the project's .env file (same file the backend reads)
+    from dotenv import load_dotenv
+    load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".env"))
+except ImportError:
+    pass
+
+API_BASE = "http://localhost:8000"
+API_URL = API_BASE + "/water-reading"
+DEVICE_KEY = os.environ.get("DEVICE_KEY", "dev-sensor-key")   # must match DEVICE_KEY in .env
+FALLBACK_VILLAGE_IDS = [1, 2, 3]   # used only if the village list cannot be fetched
+
+
+def get_village_ids():
+    """The sensor reports for the first three villages that exist in the database."""
+    try:
+        ids = [v["id"] for v in requests.get(API_BASE + "/villages", timeout=5).json()]
+        return ids[:3] or FALLBACK_VILLAGE_IDS
+    except Exception:
+        return FALLBACK_VILLAGE_IDS
 
 
 def generate_reading(village_id, contaminated=False):
@@ -37,13 +52,17 @@ def generate_reading(village_id, contaminated=False):
 
 if __name__ == "__main__":
     print("Starting fake IoT water sensor... (Ctrl+C to stop)")
+    village_ids = get_village_ids()
+    print("Reporting for village ids:", village_ids)
     while True:
-        for vid in VILLAGE_IDS:
-            # village 1 simulates a contaminated source for demo purposes
-            reading = generate_reading(vid, contaminated=(vid == 1))
+        for vid in village_ids:
+            # the first village simulates a contaminated source
+            reading = generate_reading(vid, contaminated=(vid == village_ids[0]))
             try:
-                resp = requests.post(API_URL, json=reading, headers={"X-Sensor-Key": SENSOR_KEY}, timeout=5)
+                resp = requests.post(API_URL, json=reading, headers={"X-Device-Key": DEVICE_KEY}, timeout=5)
                 print(f"Village {vid} -> {reading} | status: {resp.status_code}")
+                if resp.status_code == 401:
+                    print("  The key was refused: DEVICE_KEY here and in the backend's .env must be the same.")
             except requests.exceptions.ConnectionError:
                 print("Backend not reachable. Is FastAPI running on port 8000?")
         time.sleep(6)
