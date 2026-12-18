@@ -1,7 +1,7 @@
 """
 GenAI layer: Gemini + LangChain + RAG (Retrieval-Augmented Generation).
 
-HOW THE CHATBOT WORKS (explain this in the viva)
+HOW THE CHATBOT WORKS
     1. KNOWLEDGE BASE  - hygiene / water-safety guidelines, split into small chunks
                          (one guideline = one chunk).
     2. EMBEDDINGS      - every chunk is converted to a vector by Gemini's embedding model
