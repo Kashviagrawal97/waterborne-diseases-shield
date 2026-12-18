@@ -281,7 +281,8 @@ const villageLabel = (v) => `${v.name} (${v.district})`;
 async function loadVillages() {
   try { villages = await apiGet("/villages"); } catch { villages = []; }
   fillSelect("gVillage", villages, villageLabel);
-  fillSelect("villageSelect", villages, villageLabel);
+  const dashVillages = (me && me.role === "asha") ? villages.filter((v) => (me.village_ids || []).includes(v.id)) : villages;
+  fillSelect("villageSelect", dashVillages, villageLabel);   // an ASHA worker opens only her own villages
   fillSelect("uVillages", villages, villageLabel);
   if (me && me.role === "asha") {
     const mine = villages.filter((v) => (me.village_ids || []).includes(v.id));
