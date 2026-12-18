@@ -376,6 +376,8 @@ def review_report(report_id: int, body: ReviewIn, user: User = Depends(require_r
 
 @app.get("/health-report/{village_id}")
 def get_health_reports(village_id: int, user: User = Depends(staff_user), db: Session = Depends(get_db)):
+    if user.role == "asha":
+        _check_asha_covers(db, user, village_id)
     rows = db.query(HealthReport).filter(HealthReport.village_id == village_id) \
              .order_by(HealthReport.date.asc()).all()
     return [{"id": r.id, "date": r.date, "reported_by": r.reported_by, "symptom": r.symptom,
@@ -404,6 +406,8 @@ def submit_water_reading(reading: WaterReadingIn, x_device_key: Optional[str] = 
 
 @app.get("/water-reading/{village_id}")
 def get_water_readings(village_id: int, user: User = Depends(staff_user), db: Session = Depends(get_db)):
+    if user.role == "asha":
+        _check_asha_covers(db, user, village_id)
     return db.query(WaterReading).filter(WaterReading.village_id == village_id) \
              .order_by(WaterReading.date.asc()).all()
 
@@ -448,6 +452,8 @@ def maybe_create_alert(db: Session, village_id: int, result: dict):
 @app.get("/predict-risk/{village_id}", response_model=RiskResponse)
 def get_risk(village_id: int, user: User = Depends(staff_user), db: Session = Depends(get_db)):
     _village_or_404(db, village_id)
+    if user.role == "asha":
+        _check_asha_covers(db, user, village_id)
     data = compute_risk(db, village_id)
     maybe_create_alert(db, village_id, data["result"])
     return RiskResponse(village_id=village_id, **data["result"])
@@ -457,7 +463,10 @@ def get_risk(village_id: int, user: User = Depends(staff_user), db: Session = De
 @app.get("/stats/villages")
 def village_stats(user: User = Depends(staff_user), db: Session = Depends(get_db)):
     rows = []
-    for v in db.query(Village).all():
+    vq = db.query(Village)
+    if user.role == "asha":                      # an ASHA worker sees only her own villages
+        vq = vq.filter(Village.id.in_(_asha_village_ids(db, user.id) or [-1]))
+    for v in vq.all():
         data = compute_risk(db, v.id)
         res = data["result"]
         maybe_create_alert(db, v.id, res)
@@ -489,15 +498,19 @@ def village_stats(user: User = Depends(staff_user), db: Session = Depends(get_db
 
 @app.get("/stats/trend")
 def trend(user: User = Depends(staff_user), db: Session = Depends(get_db)):
-    """Verified cases per day for the last 7 days (whole district)."""
+    """Verified cases per day for the last 7 days (whole district; an ASHA worker sees her own villages)."""
     today = _now().date()
+    own = _asha_village_ids(db, user.id) if user.role == "asha" else None
     out = []
     for i in range(6, -1, -1):
         day = today - datetime.timedelta(days=i)
         start = datetime.datetime.combine(day, datetime.time.min)
-        total = db.query(func.sum(HealthReport.num_cases)).filter(
+        tq = db.query(func.sum(HealthReport.num_cases)).filter(
             HealthReport.status == "verified", HealthReport.date >= start,
-            HealthReport.date < start + datetime.timedelta(days=1)).scalar() or 0
+            HealthReport.date < start + datetime.timedelta(days=1))
+        if own is not None:
+            tq = tq.filter(HealthReport.village_id.in_(own or [-1]))
+        total = tq.scalar() or 0
         out.append({"date": day.isoformat(), "cases": int(total)})
     return out
 
@@ -541,6 +554,8 @@ def list_tasks(village_id: Optional[int] = None, mine: bool = False, status: Opt
                limit: int = 100, user: User = Depends(staff_user), db: Session = Depends(get_db)):
     q = (db.query(Task, Village.name, User.name)
          .join(Village, Task.village_id == Village.id).outerjoin(User, Task.assignee_id == User.id))
+    if user.role == "asha" and not mine:
+        q = q.filter(Task.village_id.in_(_asha_village_ids(db, user.id) or [-1]))
     if village_id is not None:
         q = q.filter(Task.village_id == village_id)
     if mine:
