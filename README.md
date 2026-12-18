@@ -17,9 +17,9 @@ chatbot** (typing, Hindi keyboard, voice). The whole app works in **English and 
 
 | Role | Created by | What they can do |
 |---|---|---|
-| **Admin** | auto-created on first start | Create, edit, disable, reset the password of and delete ASHA / official / governance accounts. Assign villages to ASHA workers. Add and edit villages (with map position). Sees the dashboard and the alerts. |
-| **ASHA worker** | Admin | Submit health reports and water readings (own villages), verify or reject villager reports, do the work given by the official ("My Work"), see the dashboard. Can change own password. |
-| **District official** | Admin | Allot work to ASHA workers and edit it until it is completed, see the dashboard and the alerts. Can change own password. |
+| **Admin** | auto-created on first start | Create, edit, disable, reset the password of and delete ASHA / official / governance accounts. Assign villages to ASHA workers. Add and edit villages (with map position). Sees the dashboard for all villages and the alerts. |
+| **ASHA worker** | Admin | Submit health reports and water readings (own villages), verify or reject villager reports, do the work given by the official ("My Work"), see the dashboard of her own villages only. Can change own password. |
+| **District official** | Admin | Allot work to ASHA workers and edit it until it is completed, see the dashboard for all villlages and the alerts. Can change own password. |
 | **Governance** | Admin | View-only dashboard and alerts. Can change own password. |
 | **Villager** | registers himself/herself | Report a problem for the own village and see the status of own reports. |
 
