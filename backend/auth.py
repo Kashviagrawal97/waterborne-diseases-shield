@@ -25,7 +25,8 @@ except ImportError:
 from backend.database import get_db, User
 
 SECRET = os.environ.get("JWT_SECRET", "dev-only-secret-change-me-in-env-file-0123456789")
-TOKEN_HOURS = 12
+TOKEN_HOURS = 12                 # login lasts 12 hours for everyone ...
+ADMIN_TOKEN_HOURS = 2             # ... except the admin, who can change every account
 _bearer = HTTPBearer(auto_error=False)
 
 
@@ -48,7 +49,8 @@ def create_token(user: User) -> str:
     payload = {
         "sub": str(user.id),
         "role": user.role,
-        "exp": datetime.datetime.utcnow() + datetime.timedelta(hours=TOKEN_HOURS),
+        "exp": datetime.datetime.utcnow() + datetime.timedelta(
+            hours=ADMIN_TOKEN_HOURS if user.role == "admin" else TOKEN_HOURS),
     }
     return jwt.encode(payload, SECRET, algorithm="HS256")
 
