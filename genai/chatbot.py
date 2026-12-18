@@ -25,13 +25,6 @@ Two features:
     extract_report()   -> turns a free-text Hindi/Hinglish message into structured JSON
                           for the /health-report API
 
-SETUP
-    1. pip install -r requirements.txt
-    2. Free API key: https://aistudio.google.com/app/apikey
-    3. Create a file named ".env" in the PROJECT ROOT (next to the backend/ folder):
-           GOOGLE_API_KEY=your-key-here
-    4. Restart the backend after editing .env.
-
 ADD YOUR OWN DOCUMENTS (optional)
     Put .txt or .md files in  genai/knowledge/  . Separate each paragraph with a blank line;
     every paragraph becomes one chunk. They are indexed together with the built-in guidelines.
@@ -43,7 +36,7 @@ import json
 import time
 import threading
 
-# Load the .env file from the project root (the folder above genai/)
+# Load the .env file from the project root
 try:
     from dotenv import load_dotenv
     load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".env"))
